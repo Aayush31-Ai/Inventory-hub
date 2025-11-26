@@ -6,7 +6,7 @@
 
     <!-- Page Heading -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <h1 class="text-2xl sm:text-3xl font-bold">Dashboard</h1>
+        <h1 class="text-2xl mt-10 md:mt-0 sm:text-3xl font-bold">Dashboard</h1>
         <a href="{{route('product.form')}}" class="w-full sm:w-auto">
             <button class="w-full sm:w-auto bg-amber-600 py-3 px-4 rounded-xl hover:bg-amber-700 text-white text-base sm:text-lg font-bold">Add Product</button>
         </a>

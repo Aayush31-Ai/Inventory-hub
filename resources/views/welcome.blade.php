@@ -8,84 +8,164 @@
     <title>Inventory Hub | Smart Stock Management</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
-
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-white text-black">
+<body class="bg-gradient-to-br from-amber-50 via-white to-orange-50 text-gray-900 min-h-screen">
 
     <!-- Navbar -->
-    <nav class="w-full flex flex-col sm:flex-row justify-between p-5 border-b border-gray-300">
-        <h1 class="text-2xl font-bold mb-3 sm:mb-0">Inventory<span class="text-amber-700">Hub</span></h1>
+    <nav class="w-full flex flex-col sm:flex-row justify-between items-center px-6 md:px-12 lg:px-20 py-4 bg-white/80 backdrop-blur-sm border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <h1 class="text-2xl md:text-3xl font-bold mb-3 sm:mb-0">
+            <span class="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">Inventory</span><span class="text-gray-800">Hub</span>
+        </h1>
 
         <a href="{{ route(Auth::check() ? 'dashboard' : 'login') }}"
-            class="px-5 py-2 bg-amber-700 text-white rounded-md font-medium hover:bg-amber-800 hover:scale-101 transition-all duration-300 ease-in-out shadow-md hover:shadow-lg">
-
-            {{ Auth::check() ? 'Dashboard' : 'Login' }} </a>
-
-
+            class="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-lg font-medium hover:from-amber-700 hover:to-orange-700 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">
+            <i class="ri-dashboard-line text-lg"></i>
+            <span>{{ Auth::check() ? 'Dashboard' : 'Login' }}</span>
+        </a>
     </nav>
 
     <!-- Hero Section -->
-    <section class="flex flex-col items-center px-4 py-10 md:py-10">
-        <div class="w-full max-w-6xl flex flex-col md:flex-row items-center">
+    <section class="relative h-[calc(100vh-73px)] flex items-center px-6 md:px-12 lg:px-20 overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-orange-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center gap-8 lg:gap-12 relative z-10">
             <!-- Left Text -->
-            <div class="w-full md:w-1/2 mb-10 md:mb-0 md:pr-10 text-center md:text-left">
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                    Manage Your Inventory <span class="text-amber-700">Smarter</span> & Faster
+            <div class="flex-1 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium mb-4 animate-fade-in">
+                    <i class="ri-sparkling-fill"></i>
+                    <span>Smart Inventory Management</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-4">
+                    Manage Your Inventory <span class="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">Smarter</span> & Faster
                 </h1>
 
-                <p class="text-gray-600 text-lg mb-8 max-w-lg mx-auto md:mx-0">
-                    InventoryHub helps businesses track stock, monitor product movement, avoid shortages,
-                    and boost productivity — all from one clean, powerful dashboard.
+                <p class="text-gray-600 text-base md:text-lg mb-6 max-w-2xl mx-auto lg:mx-0">
+                    InventoryHub helps businesses track stock, monitor product movement, avoid shortages, and boost productivity — all from one clean, powerful dashboard.
                 </p>
 
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                     <a href="{{ route(Auth::check() ? 'dashboard' : 'login') }}"
-                        class="px-6 py-3 bg-amber-700 text-white rounded-md font-medium hover:bg-amber-800 hover:scale-105 transition-all duration-300 ease-in-out shadow-md hover:shadow-lg">
-                        {{ Auth::check() ? 'Go to Dashboard' : 'Get Started' }}
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-xl font-semibold hover:from-amber-700 hover:to-orange-700 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200">
+                        <i class="ri-rocket-line text-lg"></i>
+                        <span>{{ Auth::check() ? 'Go to Dashboard' : 'Get Started Free' }}</span>
                     </a>
+                    <a href="#features"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-gray-700 rounded-xl font-semibold border-2 border-gray-200 hover:border-amber-600 hover:text-amber-600 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-200">
+                        <i class="ri-play-circle-line text-lg"></i>
+                        <span>Learn More</span>
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-4 mt-8 max-w-md mx-auto lg:mx-0">
+                    <div class="text-center lg:text-left">
+                        <div class="text-2xl font-bold text-amber-600">99%</div>
+                        <div class="text-xs text-gray-600">Accuracy</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-2xl font-bold text-amber-600">24/7</div>
+                        <div class="text-xs text-gray-600">Tracking</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-2xl font-bold text-amber-600">Fast</div>
+                        <div class="text-xs text-gray-600">Setup</div>
+                    </div>
                 </div>
             </div>
 
             <!-- Right Image -->
-            <div class="w-full md:w-1/2 flex justify-center">
-                <img class="max-w-full h-auto" src="{{ Vite::asset('public/assets/hero.svg') }}"
-                    alt="Inventory System" />
+            <div class="flex-1 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-400 rounded-3xl blur-2xl opacity-10"></div>
+                    <img class="relative w-full h-auto drop-shadow-2xl"
+                         src="{{ Vite::asset('public/assets/hero.svg') }}"
+                         alt="Inventory System" />
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section class="px-4 py-10 md:py-16 bg-gray-100">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold mb-10 text-center">Why Choose InventoryHub?</h2>
+    <section id="features" class="px-6 md:px-12 lg:px-20 py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium mb-4">
+                    <i class="ri-award-fill"></i>
+                    <span>Features</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Why Choose InventoryHub?</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Everything you need to manage your inventory efficiently in one place</p>
+            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                <div
-                    class="p-6 bg-white shadow-md rounded-xl border border-gray-200 hover:shadow-xl transition-shadow duration-300 ease-in-out hover:-translate-y-1">
-                    <h3 class="text-xl font-semibold mb-3">Live Stock Tracking</h3>
+                <div class="group p-8 bg-gradient-to-br from-white to-amber-50 shadow-lg rounded-2xl border border-gray-100 hover:shadow-2xl hover:border-amber-200 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="ri-bar-chart-box-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Live Stock Tracking</h3>
                     <p class="text-gray-600">
-                        Monitor stock levels in real-time and avoid overstock or shortages.
+                        Monitor stock levels in real-time and avoid overstock or shortages with instant alerts and notifications.
                     </p>
                 </div>
 
-                <div
-                    class="p-6 bg-white shadow-md rounded-xl border border-gray-200 hover:shadow-xl transition-shadow duration-300 ease-in-out hover:-translate-y-1">
-                    <h3 class="text-xl font-semibold mb-3">Product Categorization</h3>
+                <div class="group p-8 bg-gradient-to-br from-white to-orange-50 shadow-lg rounded-2xl border border-gray-100 hover:shadow-2xl hover:border-orange-200 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="ri-price-tag-3-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Product Categorization</h3>
                     <p class="text-gray-600">
-                        Easily organize and group your items into categories for smooth management.
+                        Easily organize and group your items into categories for smooth management and quick access.
                     </p>
                 </div>
 
-                <div
-                    class="p-6 bg-white shadow-md rounded-xl border border-gray-200 hover:shadow-xl transition-shadow duration-300 ease-in-out hover:-translate-y-1">
-                    <h3 class="text-xl font-semibold mb-3">Data Visualization</h3>
+                <div class="group p-8 bg-gradient-to-br from-white to-amber-50 shadow-lg rounded-2xl border border-gray-100 hover:shadow-2xl hover:border-amber-200 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-600 to-yellow-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="ri-pie-chart-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Data Visualization</h3>
                     <p class="text-gray-600">
-                        Gain insights with charts and reports on stock status and product movement.
+                        Gain insights with interactive charts and reports on stock status and product movement trends.
+                    </p>
+                </div>
+
+                <div class="group p-8 bg-gradient-to-br from-white to-blue-50 shadow-lg rounded-2xl border border-gray-100 hover:shadow-2xl hover:border-blue-200 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="ri-search-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Smart Search</h3>
+                    <p class="text-gray-600">
+                        Find any product instantly with powerful search and filtering capabilities across your entire inventory.
+                    </p>
+                </div>
+
+                <div class="group p-8 bg-gradient-to-br from-white to-green-50 shadow-lg rounded-2xl border border-gray-100 hover:shadow-2xl hover:border-green-200 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="ri-smartphone-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Mobile Friendly</h3>
+                    <p class="text-gray-600">
+                        Access your inventory anytime, anywhere with our fully responsive design optimized for all devices.
+                    </p>
+                </div>
+
+                <div class="group p-8 bg-gradient-to-br from-white to-purple-50 shadow-lg rounded-2xl border border-gray-100 hover:shadow-2xl hover:border-purple-200 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="ri-shield-check-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Secure & Reliable</h3>
+                    <p class="text-gray-600">
+                        Your data is protected with enterprise-grade security and automatic backups for peace of mind.
                     </p>
                 </div>
 
@@ -93,9 +173,63 @@
         </div>
     </section>
 
+    <!-- CTA Section -->
+    <section class="px-6 md:px-12 lg:px-20 py-16 md:py-24 bg-gradient-to-br from-amber-600 via-orange-600 to-red-600 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Ready to Transform Your Inventory?</h2>
+            <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                Join hundreds of businesses already managing their inventory smarter with InventoryHub
+            </p>
+            <a href="{{ route(Auth::check() ? 'dashboard' : 'login') }}"
+                class="inline-flex items-center gap-2 px-10 py-5 bg-white text-amber-700 rounded-xl font-bold text-lg hover:bg-gray-50 hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-200">
+                <i class="ri-arrow-right-circle-line text-2xl"></i>
+                <span>{{ Auth::check() ? 'Go to Dashboard' : 'Start Free Today' }}</span>
+            </a>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="w-full text-center py-6 border-t border-gray-300 mt-10">
-        <p class="text-gray-600">© 2025 InventoryHub. All Rights Reserved.</p>
+    <footer class="w-full bg-gray-900 text-gray-400 px-6 md:px-12 lg:px-20 py-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">
+                        <span class="text-amber-500">Inventory</span>Hub
+                    </h3>
+                    <p class="text-gray-400">
+                        Smart inventory management for modern businesses.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="hover:text-amber-500 transition-colors">Features</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-amber-500 transition-colors">Login</a></li>
+                        <li><a href="{{ route('dashboard') }}" class="hover:text-amber-500 transition-colors">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+                            <i class="ri-twitter-fill text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+                            <i class="ri-github-fill text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+                            <i class="ri-linkedin-fill text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500">© 2025 InventoryHub. All Rights Reserved.</p>
+            </div>
+        </div>
     </footer>
 
 </body>
