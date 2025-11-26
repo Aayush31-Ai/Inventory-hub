@@ -185,6 +185,79 @@
         </div>
     </section>
 
+    <!-- Product Showcase Section -->
+    <section class="px-6 md:px-12 lg:px-20 py-16 md:py-24 bg-gradient-to-br from-gray-50 to-amber-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Left: Image -->
+                <div class="flex-1 order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-400 rounded-2xl blur-3xl opacity-20"></div>
+                        <img src="{{ asset('assets/prdouct.png') }}"
+                             alt="Product Management Dashboard"
+                             class="relative rounded-2xl shadow-2xl border-4 border-white w-full md:h-80 h-auto">
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="flex-1 order-1 lg:order-2 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium mb-4">
+                        <i class="ri-lightbulb-flash-line"></i>
+                        <span>See It In Action</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                        Manage Products with <span class="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">Ease</span>
+                    </h2>
+
+                    <p class="text-gray-600 text-lg mb-8">
+                        Our intuitive dashboard makes it simple to add, edit, and track all your products. View stock levels, pricing, and categories at a glance.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="ri-check-line text-xl text-white"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-semibold text-gray-800 mb-1">Quick Product Entry</h4>
+                                <p class="text-gray-600 text-sm">Add new products in seconds with our streamlined form interface</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="ri-check-line text-xl text-white"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-semibold text-gray-800 mb-1">Real-time Updates</h4>
+                                <p class="text-gray-600 text-sm">See changes instantly across your entire inventory system</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-amber-600 to-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="ri-check-line text-xl text-white"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-semibold text-gray-800 mb-1">Advanced Filtering</h4>
+                                <p class="text-gray-600 text-sm">Find exactly what you need with powerful search and filter tools</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <a href="{{ route(Auth::check() ? 'dashboard' : 'login') }}"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-xl font-semibold hover:from-amber-700 hover:to-orange-700 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200">
+                            <span>Try It Now</span>
+                            <i class="ri-arrow-right-line text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA Section -->
     <section class="px-6 md:px-12 lg:px-20 py-16 md:py-24 bg-gradient-to-br from-amber-600 via-orange-600 to-red-600 text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-10">
