@@ -5,9 +5,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Inventory Hub | Smart Stock Management</title>
+    <title>Inventory Hub | Smart Stock Management Dashboard</title>
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
+    <meta name="description" content="Inventory Hub helps small businesses manage stock, monitor sales, and boost productivity using a clean, powerful, and multi-user dashboard.">
+
+    <meta name="keywords" content="inventory management, stock control, laravel inventory, product tracking, Product Management, stock software">
+
+    <link rel="canonical" href="https://www.yourinventoryhubdomain.com/">
+
+    <meta name="author" content="Aayush Pal">
+
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/logo.png') }}">
+
+
+    <meta name="theme-color" content="#cc6633"> <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
 

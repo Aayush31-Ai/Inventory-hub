@@ -8,6 +8,18 @@
 
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
 
+ <meta name="description" content="Inventory Hub helps small businesses manage stock, monitor sales, and boost productivity using a clean, powerful, and multi-user dashboard.">
+
+    <meta name="keywords" content="inventory management, stock control, laravel inventory, product tracking, Product Management, stock software">
+
+    <link rel="canonical" href="https://www.yourinventoryhubdomain.com/">
+
+    <meta name="author" content="Aayush Pal">
+
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/logo.png') }}">
+
+
     @vite(['resources/css/app.css'])
     <style>
         /* Collapsed sidebar styles — keep here so Tailwind purge doesn't remove runtime-only classes */
