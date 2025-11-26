@@ -30,8 +30,9 @@ RUN chmod -R 775 storage bootstrap/cache || true
 
 EXPOSE 8000
 
-# Add entrypoint script
+# Add entrypoint script and convert Windows line endings to Unix
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN dos2unix /entrypoint.sh 2>/dev/null || sed -i 's/\r$//' /entrypoint.sh \
+ && chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
