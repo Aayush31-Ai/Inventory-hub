@@ -1,0 +1,17 @@
+# Ignore local files not needed in the image
+node_modules
+vendor
+.git
+.gitignore
+Dockerfile
+.dockerignore
+.env
+storage/*.key
+storage/framework/cache/*.tmp
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+public/hot
+public/storage
+.idea
+.vscode
